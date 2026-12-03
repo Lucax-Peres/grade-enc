@@ -11,6 +11,7 @@ grade-enc/
 │   ├── style.css           # visual (tema claro/escuro, layout desktop e celular)
 │   ├── data.js             # A GRADE: disciplinas, horas, pré-requisitos e situação do PDF
 │   └── app.js              # lógica: fluxograma, lista, previsão, edição, salvamento
+├── server.py               # servidor local com proxy para evitar CORS no SUAP
 ├── manifest.webmanifest    # dados do app instalável (nome, ícones, cores)
 ├── sw.js                   # service worker (modo offline)
 ├── icons/                  # logo.svg (original da logo) e ícones PNG gerados a partir dele
@@ -27,7 +28,7 @@ O service worker e alguns recursos só funcionam via `http://`, não abrindo o a
 ```bash
 # Opção A — Python (já vem no Linux/macOS; no Windows instale pelo python.org)
 cd grade-enc
-python -m http.server 5500
+python3 server.py
 # abra http://localhost:5500
 
 # Opção B — Node.js

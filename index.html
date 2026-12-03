@@ -23,7 +23,8 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+<main class="wrap" id="main-content" tabindex="-1">
   <div class="titlerow">
     <div class="brand">
       <svg class="brandmark" viewBox="0 0 512 512" aria-hidden="true">
@@ -46,7 +47,8 @@
 
   <!-- RESUMO -->
   <section class="pane" id="pane-resumo" data-pane="resumo">
-    <div class="hoursbar" id="hoursbar" aria-label="Progresso em horas"><span class="hb-done"></span><span class="hb-cur"></span><span class="hb-plan"></span></div>
+    <div class="progress-meta"><span>Carga horária contabilizada</span><strong id="hours-progress-label"></strong></div>
+    <div class="hoursbar" id="hoursbar" role="progressbar" aria-label="Progresso da carga horária" aria-valuemin="0" aria-valuemax="3128" aria-valuenow="0" aria-valuetext="0 de 3128 horas contabilizadas"><span class="hb-done"></span><span class="hb-cur"></span><span class="hb-plan"></span></div>
     <div class="stats" id="stats"></div>
     <div class="panel crhist" id="crhist" hidden></div>
     <div class="install" id="install" hidden>
@@ -146,7 +148,7 @@
       <span class="msg" id="toolmsg" role="status"></span>
     </div>
   </section>
-</div>
+</main>
 
 <nav class="tabbar" id="tabbar" aria-label="Seções">
   <a href="#resumo" data-tab="resumo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>Resumo</a>
@@ -199,8 +201,8 @@
 </aside>
 <!-- BUILD:END -->
 
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=15"></script>
 <script>window.GRADE_STANDALONE = true;</script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=15"></script>
 </body>
 </html>

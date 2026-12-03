@@ -310,8 +310,12 @@
     const sum = (st) => all.filter((d) => d.status === st).reduce((s, d) => s + d.h, 0);
     const cnt = (st) => all.filter((d) => d.status === st).length;
     const hd = sum("feita"), hc = sum("cursando"), hp = sum("planejada"), hn = sum("pendente");
-    const bar = document.getElementById("hoursbar").children;
+    const accounted = hd + hc + hp, progress = document.getElementById("hoursbar");
+    const bar = progress.children;
     bar[0].style.width = (100 * hd) / TOTAL + "%"; bar[1].style.width = (100 * hc) / TOTAL + "%"; bar[2].style.width = (100 * hp) / TOTAL + "%";
+    progress.setAttribute("aria-valuenow", String(accounted));
+    progress.setAttribute("aria-valuetext", `${fmt(accounted)} de ${fmt(TOTAL)} horas contabilizadas`);
+    document.getElementById("hours-progress-label").textContent = `${Math.round((100 * accounted) / TOTAL)}% · ${fmt(accounted)} de ${fmt(TOTAL)} h`;
     const graded = all.filter((d) => d.status === "feita" && d.nota !== "" && !isNaN(+d.nota));
     const cr = graded.length ? graded.reduce((s, d) => s + d.nota * d.h, 0) / graded.reduce((s, d) => s + d.h, 0) : null;
     const last = P.plan.length ? P.plan[P.plan.length - 1].sem : P.cur;
@@ -639,10 +643,10 @@ plano abaixo   = ${left} sem.</div>
   });
 
   // ===================== 9. SUAP (matrículas) =====================
-  // O navegador fala direto com a API oficial; não há servidor no meio.
+  // O navegador fala com o proxy local/deploy; o proxy encaminha apenas a API oficial do SUAP.
   // A senha só é usada no login. Guardamos o token de renovação e os dados em
   // uma chave separada, que não entra no backup em JSON.
-  const SUAP_API = "https://suap.ifmt.edu.br/api";
+  const SUAP_API = "/api/suap";
   const LS_SUAP = "grade-enc-suap";
   const SUAP_AUTO_MS = 6 * 3600 * 1000;
   const SUAP_DIAG = /[?&]diag\b/.test(location.search); // o botão de diagnóstico só aparece com ?diag=1 no endereço
@@ -679,7 +683,12 @@ plano abaixo   = ${left} sem.</div>
     while (next && guard++ < 10) {
       const j = await suapGet(next);
       out = out.concat(Array.isArray(j.results) ? j.results : []);
-      next = typeof j.next === "string" && j.next.startsWith(SUAP_API) ? j.next : null;
+      if (typeof j.next === "string") {
+        try {
+          const p = new URL(j.next).pathname;
+          next = p.startsWith("/api/") ? p.slice(4) : null;
+        } catch (e) { next = null; }
+      } else next = null;
     }
     return out;
   }
